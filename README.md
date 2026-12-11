@@ -4,9 +4,13 @@
 **Entry type:** Production OCR system (comparable to the AzureOCR / Surya system rows, not a base-model row)
 **Evaluated:** 2026-08-01, full official OCR track (all 13 datasets, 3,760 samples, split `train`)
 **Scoring:** unmodified `ocr-eval/metrics.py` from `mbzuai-oryx/KITAB-Bench` (corpus-level CER/WER via torchmetrics, sacrebleu chrF, unweighted macro average across the 13 datasets)
-**Contact:** Ninth Planet Publishing (House Alkokab Altasii) · support@9-pp.com · https://sharon.9-pp.com
+**Contact:** Ninth Planet Publishing (House Alkokab Altasii) · contact@9-pp.com · https://sharon.9-pp.com
 
-## Headline results (recommended row: `sharonclean`)
+> **Dated results.** Every score in this README describes Sharon's cloud-OCR pipeline as it ran on
+> 2026-08-01 (the August 2026 pipeline described below). Sharon's production pipeline has changed
+> since then, so these numbers are not a measurement of the current app.
+
+## Headline results (August 2026 pipeline; recommended row: `sharonclean`)
 
 | Variant | chrF ↑ | CER ↓ | WER ↓ |
 |---|---|---|---|
@@ -15,7 +19,7 @@
 
 For reference, the highest published leaderboard rows at evaluation time: AIN-7B chrF 78.33 / CER 0.20 / WER 0.28; Gemini-2.0-Flash chrF 77.95 / CER 0.13 / WER 0.32.
 
-## Per-dataset results (sharonclean)
+## Per-dataset results (sharonclean, August 2026 pipeline)
 
 | Dataset | CER | WER | chrF |
 |---|---|---|---|
@@ -36,7 +40,8 @@ For reference, the highest published leaderboard rows at evaluation time: AIN-7B
 ## System description
 
 Sharon is a commercial Arabic-first reading app (iOS). The submitted system is its
-production cloud-OCR pipeline, evaluated exactly as it ships to users:
+production cloud-OCR pipeline as of 2026-08-01, evaluated exactly as it shipped to
+users at that time:
 
 1. **On-device draft:** Apple Vision (`VNRecognizeTextRequest`, accurate, `ar-SA`)
    produces an untrusted reference draft per image (3,759/3,760 images; the draft is
@@ -49,7 +54,7 @@ production cloud-OCR pipeline, evaluated exactly as it ships to users:
    wrapped in `⟦ ⟧`. Deterministic decoding: temperature 0, topP 1, topK 1,
    maxOutputTokens 32768.
 3. **Escalation:** provider failures (non-STOP finish or empty output) escalate to
-   `gemini-2.5-pro` under the same contract — identical to production behavior.
+   `gemini-2.5-pro` under the same contract — identical to production behavior at that time.
 
 `sharonclean` strips the system's presentation markup (`⟦ ⟧` uncertainty markers and
 `## ` heading prefixes) before scoring; the app renders these as UI affordances, not
