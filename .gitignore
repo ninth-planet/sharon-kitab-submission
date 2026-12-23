@@ -1,0 +1,3 @@
+# Claude Code machine-local state; the rest of .claude/ is tracked.
+.claude/settings.local.json
+.claude/worktrees/
